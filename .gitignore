@@ -20,6 +20,7 @@ src/third_party/
 compile_commands.json
 .clangd
 .xmake/
+.omo/
 build/
 .claude/
 .sisyphus
