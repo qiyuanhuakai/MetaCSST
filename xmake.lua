@@ -12,6 +12,7 @@ set_warnings("all")
 add_requires("nlohmann_json 3.11.3")
 add_requires("toml++ 3.4.0")
 add_requires("yaml-cpp 0.8.0")
+if is_plat("windows") then add_requires("zlib") end
 
 local src_dir = "src"
 local example_dir = "test_baseline/example"
@@ -54,7 +55,10 @@ target("MetaCSSTmain")
     add_files("src/main_modern.cpp")
     add_includedirs(src_dir)
     add_packages("nlohmann_json", "toml++", "yaml-cpp")
-    add_cxflags("-O2", "-Wall", "-Wextra", "-pthread")
+    if not is_plat("windows") then
+        add_cxflags("-O2", "-Wall", "-Wextra", "-pthread")
+    end
+    if is_plat("windows") then add_packages("zlib") end
     if is_plat("linux") then
         add_syslinks("pthread", "z")
     end
@@ -66,7 +70,10 @@ target("MetaCSSTsub")
     add_files("src/sub_modern.cpp")
     add_includedirs(src_dir)
     add_packages("nlohmann_json", "toml++", "yaml-cpp")
-    add_cxflags("-O2", "-Wall", "-Wextra", "-pthread")
+    if not is_plat("windows") then
+        add_cxflags("-O2", "-Wall", "-Wextra", "-pthread")
+    end
+    if is_plat("windows") then add_packages("zlib") end
     if is_plat("linux") then
         add_syslinks("pthread", "z")
     end
@@ -190,7 +197,10 @@ target("test_config")
     add_files("test/test_config.cpp")
     add_includedirs(src_dir)
     add_packages("nlohmann_json", "toml++", "yaml-cpp")
-    add_cxflags("-O2", "-Wall", "-Wextra", "-pthread")
+    if not is_plat("windows") then
+        add_cxflags("-O2", "-Wall", "-Wextra", "-pthread")
+    end
+    if is_plat("windows") then add_packages("zlib") end
     if is_plat("linux") then
         add_syslinks("pthread", "z")
     end
@@ -202,7 +212,10 @@ target("test_fun")
     add_files("test/test_fun.cpp")
     add_includedirs(src_dir)
     add_packages("nlohmann_json", "toml++", "yaml-cpp")
-    add_cxflags("-O2", "-Wall", "-Wextra", "-pthread")
+    if not is_plat("windows") then
+        add_cxflags("-O2", "-Wall", "-Wextra", "-pthread")
+    end
+    if is_plat("windows") then add_packages("zlib") end
     if is_plat("linux") then
         add_syslinks("pthread", "z")
     end
@@ -214,7 +227,10 @@ target("test_fasta")
     add_files("test/test_fasta.cpp")
     add_includedirs(src_dir)
     add_packages("nlohmann_json", "toml++", "yaml-cpp")
-    add_cxflags("-O2", "-Wall", "-Wextra", "-pthread")
+    if not is_plat("windows") then
+        add_cxflags("-O2", "-Wall", "-Wextra", "-pthread")
+    end
+    if is_plat("windows") then add_packages("zlib") end
     if is_plat("linux") then
         add_syslinks("pthread", "z")
     end
@@ -226,7 +242,10 @@ target("test_common")
     add_files("test/test_common.cpp")
     add_includedirs(src_dir)
     add_packages("nlohmann_json", "toml++", "yaml-cpp")
-    add_cxflags("-O2", "-Wall", "-Wextra", "-pthread")
+    if not is_plat("windows") then
+        add_cxflags("-O2", "-Wall", "-Wextra", "-pthread")
+    end
+    if is_plat("windows") then add_packages("zlib") end
     if is_plat("linux") then
         add_syslinks("pthread", "z")
     end
