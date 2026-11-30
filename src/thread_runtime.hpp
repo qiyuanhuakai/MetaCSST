@@ -87,6 +87,7 @@ inline bool run_split_workers(const std::string& search,
 }
 
 inline bool merge_files_to_output(const std::vector<std::string>& files, const std::string& output_path, bool append_mode) {
+#ifndef _WIN32
   if (!files.empty()) {
     const std::filesystem::path first_path(files.front());
     const std::filesystem::path tmp_dir = first_path.parent_path();
@@ -101,6 +102,7 @@ inline bool merge_files_to_output(const std::vector<std::string>& files, const s
       return status == 0;
     }
   }
+#endif
 
   std::ofstream out;
   if (append_mode) {
@@ -122,6 +124,7 @@ inline bool merge_files_to_output(const std::vector<std::string>& files, const s
 }
 
 inline bool merge_files_to_stream(const std::vector<std::string>& files, std::ostream& out) {
+#ifndef _WIN32
   if (!files.empty()) {
     const std::filesystem::path first_path(files.front());
     const std::filesystem::path tmp_dir = first_path.parent_path();
@@ -139,6 +142,7 @@ inline bool merge_files_to_stream(const std::vector<std::string>& files, std::os
       }
     }
   }
+#endif
 
   for (const auto& file : files) {
     std::ifstream in(file);
