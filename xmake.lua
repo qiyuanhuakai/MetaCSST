@@ -51,11 +51,15 @@ target("MetaCSSTmain")
     set_kind("binary")
     set_targetdir(".")
     set_basename("MetaCSSTmain")
+    set_symbols("debug")
+    set_strip("none")
     add_files("src/main_modern.cpp")
     add_includedirs(src_dir)
     add_packages("nlohmann_json", "toml++", "yaml-cpp")
     add_cxflags("-O2", "-Wall", "-Wextra", "-pthread")
-    if is_plat("linux") then
+    if is_plat("windows") then
+        add_syslinks("dbghelp")
+    elseif is_plat("linux") then
         add_syslinks("pthread", "z")
     end
 
@@ -63,11 +67,15 @@ target("MetaCSSTsub")
     set_kind("binary")
     set_targetdir(".")
     set_basename("MetaCSSTsub")
+    set_symbols("debug")
+    set_strip("none")
     add_files("src/sub_modern.cpp")
     add_includedirs(src_dir)
     add_packages("nlohmann_json", "toml++", "yaml-cpp")
     add_cxflags("-O2", "-Wall", "-Wextra", "-pthread")
-    if is_plat("linux") then
+    if is_plat("windows") then
+        add_syslinks("dbghelp")
+    elseif is_plat("linux") then
         add_syslinks("pthread", "z")
     end
 
@@ -290,15 +298,15 @@ task("example")
     on_run(function ()
         print("MetaCSST usage examples:")
         print("  1) Build models + run full prediction (JSON config)")
-        print("     ./MetaCSSTmain -build config.json -in example/hv29.fa -out example/run_out -thread 4")
+        print("     ./MetaCSSTmain -build config.json -in test_baseline/example/hv29.fa -out test_output/raw -thread 4")
         print("  2) Build models + run with TOML config")
-        print("     ./MetaCSSTmain -build config.toml -in example/hv29.fa -out example/run_out_toml -thread 4")
+        print("     ./MetaCSSTmain -build config.toml -in test_baseline/example/hv29.fa -out test_output/toml_raw -thread 4")
         print("  3) Build models + run with YAML config")
-        print("     ./MetaCSSTmain -build config.yaml -in example/hv29.fa -out example/run_out_yaml -thread 4")
+        print("     ./MetaCSSTmain -build config.yaml -in test_baseline/example/hv29.fa -out test_output/yaml_raw -thread 4")
         print("  4) Sub-structure scan only (TR/VR/RT)")
-        print("     ./MetaCSSTsub -build config.json -in example/hv29.fa -out example/sub_out -thread 2")
+        print("     ./MetaCSSTsub -build config.json -in test_baseline/example/hv29.fa -out test_output/sub -thread 2")
         print("  5) Post-process raw output")
-        print("     python3 src/call_vr.py example/run_out/raw.gtf example/hv29.fa example/final.gtf")
+        print("     python3 src/call_vr.py test_output/raw/raw.gtf test_baseline/example/hv29.fa test_output/final.gtf")
     end)
 
 task("pack")
@@ -320,9 +328,13 @@ task("pack")
         os.execv("rm", {"-rf", dist_dir})
         os.execv("mkdir", {"-p", bin_dir, config_dir, align_dir, example_out_dir})
 
-        os.execv("cp", {"MetaCSSTmain", bin_dir})
-        os.execv("cp", {"MetaCSSTsub", bin_dir})
+        local executable_suffix = is_host("windows") and ".exe" or ""
+        os.execv("cp", {"MetaCSSTmain" .. executable_suffix, bin_dir})
+        os.execv("cp", {"MetaCSSTsub" .. executable_suffix, bin_dir})
         os.execv("cp", {path.join(src_dir, "call_vr.py"), bin_dir})
+        for _, symbol_file in ipairs(os.files("MetaCSST*.pdb")) do
+            os.execv("cp", {symbol_file, bin_dir})
+        end
 
         os.execv("cp", {"config.json", config_dir})
         os.execv("cp", {"config.toml", config_dir})

@@ -3,6 +3,9 @@
 dist
 __pycache__
 *.fxi
+core
+core.*
+*.dmp
 
 MetaCSSTmain
 MetaCSSTsub

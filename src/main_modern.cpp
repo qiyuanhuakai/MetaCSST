@@ -7,9 +7,12 @@ namespace fs = std::filesystem;
 #include "ghmm_modern.hpp"
 #include "fun_modern.hpp"
 #include "app_common.hpp"
+#include "crash_dump.hpp"
 #include "main_scan.hpp"
 
 int main(int argc,char* argv[]){
+  metacsst::app::initialize_crash_dumps(argv[0]);
+
   if(argc < 3){
     metacsst::usage(argv[0]);
     return 0;

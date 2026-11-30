@@ -4,11 +4,14 @@
 
 #include "ghmm_modern.hpp"
 #include "app_common.hpp"
+#include "crash_dump.hpp"
 #include "sub_scan.hpp"
 
 namespace fs = std::filesystem;
 
 int main(int argc,char* argv[]){
+  metacsst::app::initialize_crash_dumps(argv[0]);
+
   if(argc < 3){
     metacsst::usage(argv[0]);
     return 0;
